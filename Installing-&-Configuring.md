@@ -1,9 +1,7 @@
-# Installing & Configuring # 
 
+# Installing to Your Umbraco Site
 
-## Installing to Your Umbraco Site
-
-### Umbraco 8
+## Umbraco 8
 Use NuGet to install Our.Umbraco.GMaps:  
 ```powershell
 Install-Package Our.Umbraco.GMaps
@@ -18,7 +16,7 @@ Add the following keys to your web.config AppSettings node:
 ```
 
 
-### Umbraco 9
+## Umbraco 9
 Use NuGet to install Our.Umbraco.GMaps:  
 ```powershell
 Install-Package Our.Umbraco.GMaps
@@ -33,7 +31,7 @@ Add the following to your appsettings.json file or equivalent settings provider 
   }
 ```
 
-## Setting Up a Data Type 
+# Setting Up a Data Type 
 
 In the Umbraco back-office, add a new Data Type using the **"Google Maps Single Marker"** Property Editor.
 ![Back-office Data Type configuration screenshot](img/GMap_DataType_Config.png)
@@ -42,7 +40,7 @@ Values set here for **Google Api Key**, **Default Coordinates**, and **Default Z
 
 
 
-## Getting a Google API Key
+# Getting a Google API Key
 
 Login to/create an account at : https://console.cloud.google.com/home/
 
