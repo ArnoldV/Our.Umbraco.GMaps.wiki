@@ -129,6 +129,33 @@ every read. Changing the key or the style on the Data Type therefore updates eve
 > `MapConfig.ApiKey` is the key your front-end needs to render the map. Bear in mind it will appear
 > in your page's HTML, so restrict it by HTTP referrer in the Google Cloud console.
 
+## Getting the types into your view
+
+The models live in `Our.Umbraco.GMaps.Models`, and nothing imports that namespace for you:
+
+```csharp
+@using Our.Umbraco.GMaps.Models
+```
+
+Put that at the top of the view, or once in `Views/_ViewImports.cshtml` so every view and partial
+has it. Without it, `Map` and `MultiMap` fail to compile with *The type or namespace name could not
+be found* — the models are in the assembly, the view just cannot see them.
+
+Ask for the type when you read the value. The non-generic overload returns `object`, which is of
+little use:
+
+```csharp
+@{
+    var wrong = Model.Value("location");        // object
+    var right = Model.Value<Map>("location");   // Map, or null
+}
+```
+
+> **Coming from Umbraco 8?** `GmapsModel` no longer exists. The single-marker value type is now
+> `Map`, in `Our.Umbraco.GMaps.Models` — `Model.Value<GmapsModel>("map")` becomes
+> `Model.Value<Map>("map")`. There was no `Our.Umbraco.GMaps.Core` assembly after version 5 either;
+> everything is in `Our.Umbraco.GMaps`.
+
 ## Reading a single map
 
 With ModelsBuilder:

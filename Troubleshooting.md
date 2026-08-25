@@ -140,6 +140,38 @@ current palette on every read, so renaming updates every document at once.
 **Marker colours** is empty on the Data Type. The control is hidden rather than shown with no
 choices.
 
+## Reading values in code
+
+### `Map` or `MultiMap` could not be found
+
+The models are in `Our.Umbraco.GMaps.Models` and nothing imports that namespace for you. Add
+`@using Our.Umbraco.GMaps.Models` to the view, or once to `Views/_ViewImports.cshtml`. See
+[Getting the types into your view](Accessing-&-Working-with-Map-Data#getting-the-types-into-your-view).
+
+### `GmapsModel` could not be found
+
+`GmapsModel` was the Umbraco 8 type name and no longer exists. The single-marker value type is now
+`Map`, so `Model.Value<GmapsModel>("map")` becomes `Model.Value<Map>("map")`. Multi-marker
+properties return `MultiMap`.
+
+### The value comes back as an `object`
+
+`Model.Value("map")` — the non-generic overload — always returns `object`. Ask for the type:
+`Model.Value<Map>("map")`, or use the ModelsBuilder property, which is already typed.
+
+### The property returns null
+
+`null` is what an empty map property returns, so first check that the document really has a pin
+saved on it. Otherwise it is almost always the alias: `Value<T>` takes the **property alias**, not
+the property's name or the Data Type's name, and an alias that does not exist returns `null` rather
+than throwing.
+
+Asking for the wrong type does the same thing, quietly: a Single Marker property read as
+`Value<MultiMap>`, or a Multi Marker property read as `Value<Map>`, converts to `null` rather than
+throwing. Match the type to the **editor the Data Type uses** — `Map` for Single Marker, `MultiMap`
+for Multi Marker. (A property whose Data Type has been switched from Single to Multi is a different
+thing and does work: the stored single value is read as a one-marker `MultiMap`.)
+
 ## Front-end rendering
 
 ### The map renders in the backoffice but not on my site
