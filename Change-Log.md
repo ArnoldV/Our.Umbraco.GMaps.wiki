@@ -7,7 +7,7 @@ Since Umbraco 17, one package flavour is built per supported Umbraco major from 
 a change usually lands in two versions at once — `17.x.y` and `18.x.y`. Both are listed against each
 entry.
 
-## 17.3.1 / 18.2.1 — unreleased
+## 17.3.1 / 18.2.1
 
 * Fixed — a datatype whose **Google API Key** field was filled in and then cleared no longer blanks
   out the site-wide `GoogleMaps:ApiKey` on the front end. An empty field is not a key, and now falls
