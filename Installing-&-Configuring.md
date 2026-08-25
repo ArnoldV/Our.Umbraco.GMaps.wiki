@@ -22,8 +22,7 @@ declares a bounded Umbraco dependency range:
 | 14 - 16 | `5.x`           |
 | 10 - 13 | `3.0.5`         |
 
-Umbraco 8 and 9 are not supported by any current release. See
-[Supporting Umbraco 17 and Umbraco 18](Multi-Version-Support) for how the flavours are built.
+Umbraco 8 and 9 are not supported by any current release.
 
 The package runs its own migrations on first boot. Alongside registering the package, they repair
 map values written by older versions in shapes the current models cannot read — a `"lat, lng"`

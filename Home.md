@@ -26,7 +26,6 @@ address, and both read their API key from the Data Type or from `appsettings.jso
 | [Rendering & Styling Maps on the front end](Rendering-&-Styling-Maps-on-the-front-end) | Turning a stored value into a map on your website, styled the way the editor set it up |
 | [Troubleshooting](Troubleshooting) | What the notices above the map mean, and how to fix each one |
 | [Change log](Change-Log) | Every notable change by release, and the breaking changes between majors |
-| [Supporting Umbraco 17 and Umbraco 18](Multi-Version-Support) | How the repository builds one package flavour per Umbraco major |
 
 ## Supported Umbraco versions
 
