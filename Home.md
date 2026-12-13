@@ -31,6 +31,7 @@ address, and both read their API key from the Data Type or from `appsettings.jso
 
 | Umbraco | Package version |
 | ------- | --------------- |
+| 19      | `19.x`          |
 | 18      | `18.x`          |
 | 17      | `17.x`          |
 | 14 - 16 | `5.x`           |
